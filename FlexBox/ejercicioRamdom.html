@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Para que se haga scroll  */
+
+        header {
+            background-color: rgb(13, 13, 134);
+            position: fixed;
+            width: 100%;
+            top: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+        }
+
+        nav a:hover{
+            background-color: aliceblue;
+            color: black;
+        }
+        section {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        section h1 {
+            color: white;
+            font-size: 40px;
+            text-shadow: 2px 3px 5px black;
+        }
+
+        .inicio {
+            background-image: url("images/bb8762216355664f35ff1590c6364c2f.jpg");
+        }
+
+        .daw {
+            background-image: url("images/interior-restaurante_1127-3394.avif");
+        }
+
+        .contacto {
+            background-image: url("images/sima-koocheki-zHcq1W-D48o-unsplash.jpg");
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#daw">DAW</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="inicio">
+        <h1>Infórmate</h1>
+    </section>
+
+    <section id="daw" class="daw">
+        <h1>Aprende a programar con nosotros</h1>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <h1>Contacto</h1>
+    </section>
+</body>
+
+</html>
