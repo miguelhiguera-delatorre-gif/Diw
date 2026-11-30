@@ -10,8 +10,7 @@ Italic para textos en cursiva. */
 }
 @font-face {
     font-family: 'PlusJakartaSansBold';
-    src: url('fonts/PlusJakartaSans-SemiBold.ttf');
-    
+    src: url('fonts/PlusJakartaSans-SemiBold.ttf'); 
 }
 
 /* EMPEZAMOS CON EL TRABAJO */
@@ -65,6 +64,7 @@ h3{
 .header{
     background: linear-gradient(to left, #b357ff, #f945ff, #764ba2, #667eea);
     width: 100%;
+    padding: 10px;
 }
 
 .header__nav{
@@ -441,6 +441,11 @@ main{
     padding: 10px;
 }
 
+.icon{
+    border: 1px solid gray;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
 
 /* ==========================================================
    TABLET (A partir de 768px)

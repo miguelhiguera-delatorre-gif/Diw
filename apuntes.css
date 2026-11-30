@@ -1,0 +1,328 @@
+
+/*
+============================================================
+                    APUNTES DE FLEXBOX
+============================================================
+
+FLEXBOX sirve para distribuir elementos en una direccion:
+en fila (row) o en columna (column).
+
+Para activarlo, se aplica display: flex al CONTENEDOR PADRE.
+Los elementos hijos directos seran los elementos flex.
+
+EJEMPLO BASE:
+.contenedor {
+    display: flex;
+}
+
+------------------------------------------------------------
+1. PROPIEDADES DEL CONTENEDOR (PADRE)
+------------------------------------------------------------
+
+display: flex;
+    Activa Flexbox. Por defecto coloca los hijos en fila.
+
+flex-direction:
+    row;            Fila, de izquierda a derecha (por defecto).
+    row-reverse;    Fila, de derecha a izquierda.
+    column;         Columna, de arriba hacia abajo.
+    column-reverse; Columna, de abajo hacia arriba.
+
+flex-wrap:
+    nowrap;         No permite saltar de linea (por defecto).
+    wrap;           Si no caben, los elementos pasan a otra fila.
+    wrap-reverse;   Igual, pero las filas se colocan al reves.
+
+justify-content:
+    Controla la distribucion en el EJE PRINCIPAL.
+    En row, el eje principal es horizontal.
+    En column, el eje principal es vertical.
+
+    flex-start;     Al principio.
+    flex-end;       Al final.
+    center;         En el centro.
+    space-between;  Espacio entre elementos, sin espacio en los extremos.
+    space-around;   Espacio alrededor de cada elemento.
+    space-evenly;   Todo el espacio queda repartido por igual.
+
+align-items:
+    Alinea los elementos en el EJE SECUNDARIO.
+    En row, normalmente los alinea verticalmente.
+    En column, normalmente los alinea horizontalmente.
+
+    stretch;        Estira los elementos (por defecto).
+    flex-start;     Al principio.
+    flex-end;       Al final.
+    center;         En el centro.
+    baseline;       Alinea el texto por su linea base.
+
+align-content:
+    Alinea las FILAS o COLUMNAS cuando hay varias gracias a wrap.
+    No suele notarse si solo hay una fila.
+    Valores habituales: flex-start, flex-end, center,
+    space-between, space-around, space-evenly y stretch.
+
+gap:
+    Espacio entre los elementos, tanto horizontal como vertical.
+    gap: 20px;              Mismo espacio en las dos direcciones.
+    row-gap: 20px;          Espacio entre filas.
+    column-gap: 20px;       Espacio entre columnas.
+
+flex-flow:
+    Atajo para escribir flex-direction y flex-wrap juntos.
+    flex-flow: row wrap;
+
+------------------------------------------------------------
+2. PROPIEDADES DE LOS ELEMENTOS (HIJOS)
+------------------------------------------------------------
+
+flex-grow:
+    Indica cuanto puede crecer un elemento para ocupar espacio libre.
+    0 = no crece (valor por defecto).
+    1 = puede crecer.
+    Si varios tienen 1, se reparten el espacio libre.
+
+flex-shrink:
+    Indica cuanto puede reducirse un elemento si falta espacio.
+    1 = puede reducirse (por defecto).
+    0 = no se reduce.
+
+flex-basis:
+    Tamaño inicial del elemento antes de repartir el espacio.
+    Puede ser una medida: 200px, 30%, etc.
+    auto = utiliza el tamaño del contenido o width.
+
+flex:
+    Atajo de grow, shrink y basis.
+    flex: 1;          Hace que los elementos se repartan el espacio.
+    flex: 0 0 200px;  No crece, no se reduce y parte de 200px.
+
+align-self:
+    Permite alinear UN elemento de forma diferente a los demas.
+    Valores: auto, flex-start, flex-end, center, stretch, baseline.
+
+order:
+    Cambia el orden visual de un elemento.
+    order: 0;         Valor por defecto.
+    order: 1;         Lo coloca despues de los elementos con menor order.
+    order: -1;        Lo coloca antes.
+
+------------------------------------------------------------
+3. FORMAS HABITUALES DE MAQUETAR
+------------------------------------------------------------
+
+IMPORTANTE:
+- Aplica display: flex al padre, no a cada hijo.
+- Para que los elementos salten de fila, utiliza flex-wrap: wrap.
+- Si quieres controlar cuantas columnas hay, calcula el ancho de cada hijo.
+- Los ejemplos suponen que el HTML tiene varios hijos directos.
+
+*/
+
+/* 1. Todos los elementos en una fila */
+.fila {
+    display: flex;
+    flex-direction: row;
+}
+
+/* 2. Todos los elementos uno debajo de otro */
+.columna {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Una fila con los elementos repartidos */
+.fila-repartida {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 4. Elementos centrados horizontal y verticalmente */
+.centrados {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 5. Elementos en varias filas si no caben */
+.varias-filas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* 6. Tres columnas por fila */
+.tres-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tres-columnas > * {
+    /* 3 columnas: resta los dos espacios de gap y divide entre 3 */
+    flex: 0 0 calc((100% - 40px) / 3);
+}
+
+/* 7. Cuatro columnas por fila */
+.cuatro-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cuatro-columnas > * {
+    /* 4 columnas: hay 3 espacios de 20px */
+    flex: 0 0 calc((100% - 60px) / 4);
+}
+
+/* 8. Dos columnas por fila */
+.dos-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dos-columnas > * {
+    /* 2 columnas: hay un espacio entre ellas */
+    flex: 0 0 calc((100% - 20px) / 2);
+}
+
+/* 9. Cuatro elementos: uno arriba y tres debajo
+   El primer hijo ocupa toda la fila; los otros tres se reparten la segunda. */
+.uno-arriba-tres-abajo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.uno-arriba-tres-abajo > * {
+    flex: 0 0 calc((100% - 40px) / 3);
+}
+
+.uno-arriba-tres-abajo > :first-child {
+    flex-basis: 100%;
+}
+
+/* 10. Cuatro elementos: tres arriba y uno debajo */
+.tres-arriba-uno-abajo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tres-arriba-uno-abajo > * {
+    flex: 0 0 calc((100% - 40px) / 3);
+}
+
+.tres-arriba-uno-abajo > :last-child {
+    flex-basis: 100%;
+}
+
+/* 11. Dos elementos arriba y dos debajo */
+.dos-arriba-dos-abajo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dos-arriba-dos-abajo > * {
+    flex: 0 0 calc((100% - 20px) / 2);
+}
+
+/* 2 columnas
+flex: 0 0 calc((100% - 20px) / 2);
+
+3 columnas
+flex: 0 0 calc((100% - 40px) / 3);
+
+4 columnas
+flex: 0 0 calc((100% - 60px) / 4);
+
+5 columnas
+flex: 0 0 calc((100% - 80px) / 5); */
+
+/* 12. Uno a la izquierda y el otro a la derecha */
+.extremos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 13. Un elemento a la izquierda y otro separado a la derecha */
+.separar-elementos {
+    display: flex;
+    align-items: center;
+}
+
+.separar-elementos > :last-child {
+    margin-left: auto;
+}
+
+/* 14. Elementos que ocupan el mismo espacio disponible */
+.mismo-espacio {
+    display: flex;
+    gap: 15px;
+}
+
+.mismo-espacio > * {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 15. Diseño lateral: contenido principal + barra lateral */
+.lateral {
+    display: flex;
+    gap: 20px;
+}
+
+.lateral__principal {
+    flex: 1;
+}
+
+.lateral__secundario {
+    flex: 0 0 250px;
+}
+
+/* 16. Invertir el orden de los elementos */
+.fila-invertida {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.columna-invertida {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/*
+------------------------------------------------------------
+4. COMO PENSAR FLEXBOX EN UN EJERCICIO
+------------------------------------------------------------
+
+PASO 1: Identifica el PADRE que contiene los elementos que quieres ordenar.
+        A ese padre le pones display: flex.
+
+PASO 2: Decide la direccion:
+        row = en fila.
+        column = en columna.
+
+PASO 3: Decide si pueden saltar de linea:
+        flex-wrap: wrap;
+
+PASO 4: Decide la distribucion:
+        justify-content = eje principal.
+        align-items = eje secundario.
+
+PASO 5: Si necesitas un numero concreto de columnas:
+        calcula el ancho de los hijos con flex-basis o flex.
+
+RECUERDA:
+- justify-content no significa siempre horizontal: depende de flex-direction.
+- align-items tampoco significa siempre vertical: depende de flex-direction.
+- flex-wrap: wrap es necesario para crear nuevas filas.
+- gap crea separacion entre elementos sin tener que poner margenes.
+- Los selectores > * afectan a todos los hijos directos.
+- :first-child selecciona el primer hijo y :last-child el ultimo.
+- Si usas gap, tenlo en cuenta al calcular los anchos con calc().
+*/
