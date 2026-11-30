@@ -1,0 +1,682 @@
+/* FUENTES */
+/* Regular para los párrafos.
+Medium para destacar algunos textos.
+Bold para títulos.
+Italic para textos en cursiva. */
+
+@font-face {
+    font-family: 'PlusJakartaSans';
+    src: url('fonts/PlusJakartaSans-Regular.ttf');
+}
+@font-face {
+    font-family: 'PlusJakartaSansBold';
+    src: url('fonts/PlusJakartaSans-SemiBold.ttf');
+    
+}
+
+/* EMPEZAMOS CON EL TRABAJO */
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid red; */
+}
+body{
+    font-family: PlusJakartaSans;
+}
+
+
+.container{
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Evita que la página entera genere scroll horizontal por algún elemento rebelde */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+p,h1,h2,h3{
+    line-height: 1.6;
+}
+
+/* Esto siempre se pone en las imagenes */
+img{    
+    width: 100%;
+    display: block;
+}
+
+
+h1{
+    font-size: 2.25rem;
+}
+h2{
+    font-size: 1.75rem;
+}
+h3{
+    font-size: 1.15rem
+}
+
+
+/* HEADER */
+.header{
+    background: linear-gradient(to left, #b357ff, #f945ff, #764ba2, #667eea);
+    width: 100%;
+}
+
+.header__nav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.nav__logo{
+    border: 1px solid white;
+    padding: 5px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.nav__list{
+    gap: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__link{
+    text-decoration: none;
+    color: white;
+}
+
+.hero{
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}   
+
+.hero__img{
+    max-width: 24rem;
+}
+
+.hero__texts{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.hero__text1{
+    color: white;
+    border: 1px solid white;
+    background: linear-gradient(to left, #e3aaff, #c596ff);
+    border-radius: 20px;
+    width: fit-content;
+    padding: 5px;
+
+    font-size: 10px;
+}
+
+.hero__text2{
+    color:white;
+    font-family: 'PlusJakartaSans';
+}
+
+.hero__text3{
+    color: white;
+}
+
+.hero__btn{
+    color:#b357ff;
+    width: fit-content;
+    margin-top: 12px;
+    background-color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+
+/* MAIN */
+main{
+    width: 100%;
+}
+/* SECCION 1 - QUIENES SOMOS */
+.about{
+    width: 100%;
+      border: 1px solid gray;
+}
+.about__content{
+  text-align: center;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+    
+}
+
+.about__text__tittle{
+    margin-top: 50px;
+    color: #f945ff;
+    font-family:PlusJakartaSansBold;
+}
+
+.about__text{
+    color: rgb(74, 74, 74);
+    margin: 15px;
+}
+
+.about__btn{
+    background-color: #f945ff;
+    color: white;
+    padding: 10px;
+    border-radius: 30px;
+    border: none;
+    margin: 20px;
+    font-weight: bold;
+}
+
+.about__img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    max-width: 24rem;
+}
+
+
+
+/* SECCION 2 - PLANES DE FORMACION */
+.plans{
+    margin-bottom: 40px;
+}
+
+.plans__content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan__tittle{
+    color: #f945ff;
+    padding: 30px;
+}
+
+/* CONTENEDOR DE LAS TARJETAS */
+.plans__cards{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    width: 100%;
+}
+
+/* TARJETA */
+.plan__card{
+    border: 1px solid rgb(226, 226, 226);
+    border-radius: 20px;
+    width: 65%;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);  
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* IMAGEN */
+.card__img{
+    width: 100%;
+    height: 180px;
+}
+
+.card__img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXTO */
+.card__text{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+.card__tittle{
+    color: #667eea;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* BOTON */
+.card__btn{
+    background-color: #667eea;
+    color: white;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    width: 150px;
+    align-self: center;
+}
+
+/* SECCION 3 - LINEA ROSA */
+.line{
+    width: 100%;
+    background-color: #f945ff;
+}
+
+.line__content{
+    height: 100px;
+    margin-top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.line__text{
+    color: white;
+}
+
+
+/* SECCION 4 - NUESTRO TRABAJO */
+.job {
+    padding: 30px;
+    border: 1px solid gray;
+}
+
+.job__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.job__title {
+    color: #f945ff;
+    margin-bottom: 30px;
+}
+
+.job__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 700px; /* Controla aquí qué tan grande quieres el bloque centrado */
+}
+
+.job__row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.job__img {
+    flex: 1;
+    min-width: 0; /* Evita que la imagen empuje la caja más allá del 50% */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* SECCION 5 - EXPERTOS EN */
+.languages {
+    padding: 40px 20px;
+    border: 0.5px solid gray;
+}
+
+.languages__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.languages__title {
+    color: #f945ff;
+    margin-bottom: 30px;
+}
+
+.languages__gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; /* Separación vertical entre la fila de arriba y el icono de abajo */
+    width: 100%;
+}
+
+.languages__row {
+    display: flex;
+    justify-content: center; /* Centra los 3 de arriba y también el 1 de abajo */
+    gap: 30px; /* Separación horizontal entre iconos */
+    width: 100%;
+}
+
+.languages__img {
+    
+    width: 100px;
+    height: 100px;
+
+}
+
+
+/* SESION 6 - CONTACTO */
+.contact {
+    padding: 40px 20px;
+    border: 0.5px solid gray;
+}
+
+.contact__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact__tittle{
+    color: #f945ff;
+    margin-bottom: 30px;
+}
+
+.contact__form{
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.contact__form input{
+    padding: 15px;
+    width: 250px;
+    background-color: rgb(211, 238, 247);
+    border: 0.5px solid lightgray;
+    border-radius: 5px;
+    
+}
+
+.contact__btn{
+    border-radius: 10px;
+    border: none;
+    background-color: #667eea;
+    color: white;
+    padding: 10px;
+    margin-top: 15px;
+
+}
+
+/* FOOTER */
+
+.footer{
+    width: 100%;
+    background-color: #f945ff;
+}
+
+.footer__content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer__img{
+    padding: 30px;
+    width: 200px;
+}
+
+.footer__text{
+    color: white;
+    font-weight: bold;
+}
+
+.footer__icons{
+    display: flex;
+    gap: 40px;
+    padding: 10px;
+}
+
+
+/* ==========================================================
+   TABLET (A partir de 768px)
+   ========================================================== */
+@media (min-width: 768px) {
+
+    /* --- HEADER Y NAVEGACIÓN --- */
+    /* Logo y enlaces en la misma fila arriba */
+    .header__nav {
+        flex-direction: row;
+        justify-content: center;
+        padding-top: 20px;
+        gap: 40px;
+    }
+
+    .nav__logo {
+        margin-top: 0;
+    }
+
+    .nav__list {
+        flex-direction: row;
+        gap: 30px;
+    }
+
+    /* --- HERO (Imagen a la derecha, texto a la izquierda) --- */
+    .hero {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        padding: 40px 20px 60px;
+    }
+
+    .hero__texts {
+        width: 50%;
+    }
+
+    .hero__img {
+        width: 45%;
+        max-width: 420px;
+    }
+
+    /* --- SECCIÓN 1: QUIÉNES SOMOS --- */
+    /* Texto a la izquierda e imagen a la derecha */
+    .about__content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 60px 20px;
+        gap: 40px;
+    }
+
+    .about__texts {
+        width: 55%;
+    }
+
+    .about__text,
+    .about__btn {
+        margin-left: 0;
+    }
+
+    .about__img {
+        width: 40%;
+        max-width: 380px;
+    }
+
+    /* --- SECCIÓN 2: PLANES DE FORMACIÓN --- */
+    /* Las 3 tarjetas una al lado de la otra */
+    .plans__cards {
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch; /* Misma altura para las 3 tarjetas */
+        gap: 25px;
+        padding: 0 20px;
+    }
+
+    .plan__card {
+        width: 32%;
+    }
+
+    /* --- SECCIÓN 4: NUESTRO TRABAJO (2 filas de 3 con Flexbox) --- */
+    .job__gallery {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 900px;
+    }
+
+    /* Hacemos que los divs .job__row "desaparezcan" a nivel visual */
+    .job__row {
+        display: contents;
+    }
+
+    /* Cada imagen ocupa un tercio (3 por fila) */
+    .job__img {
+        flex: 0 0 calc(33.33% - 14px);
+    }
+
+    /* --- SECCIÓN 5: SOMOS EXPERTOS EN --- */
+    /* Los 4 iconos en una sola línea horizontal */
+    .languages__gallery {
+        flex-direction: row;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .languages__row {
+        width: auto;
+        gap: 40px;
+    }
+
+    /* --- SECCIÓN 6: CONTACTO --- */
+    .contact__form {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .contact__form input {
+        width: 100%;
+    }
+
+    .contact__btn {
+        width: 120px;
+        align-self: flex-end; /* Botón Enviar a la derecha */
+    }
+
+    /* --- FOOTER --- */
+    /* Texto e iconos a la izquierda, imagen a la derecha */
+    .footer__content {
+        flex-direction: row-reverse;
+        justify-content: space-around;
+        padding: 30px 20px;
+    }
+}
+
+
+/* ==========================================================
+   ESCRITORIO (A partir de 1024px)
+   ========================================================== */
+@media (min-width: 1024px) {
+
+    /* Título principal más grande */
+    .hero__text2 {
+        font-size: 3rem;
+    }
+
+    /* Más separación en tarjetas, galería e iconos */
+    .plans__cards {
+        gap: 35px;
+    }
+
+    .job__gallery {
+        max-width: 1050px;
+        gap: 25px;
+    }
+
+    .job__img {
+        flex: 0 0 calc(33.33% - 17px);
+    }
+
+    .languages__gallery,
+    .languages__row {
+        gap: 60px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

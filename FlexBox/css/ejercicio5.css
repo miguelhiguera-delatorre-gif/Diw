@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid red; */
+}
+
+body{
+    font-family: Poppins;
+}
+.cards{
+    width: 100vw;
+    /* Esto lo ponmeos para que no falle el color azul en el mediaqueries */
+    min-height: 100vh;
+    background: linear-gradient(to bottom, white 50%, rgb(0, 0, 66) 50%);
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+   
+}
+
+
+/* CARDS */
+.cards__card1{
+    border: 2px solid gray;
+    border-radius: 10px;
+    min-width: 250px;
+    max-width: 350px;
+    height: 350px;
+    background-color: white;
+    text-align: center;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cards__card2{
+    border: 2px solid gray;
+    border-radius: 10px;
+    min-width: 250px;
+    max-width: 350px;
+    height: 350px;
+    background-color: rgb(27, 153, 255);
+    text-align: center;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cards__card3{
+    border: 2px solid gray;
+    border-radius: 10px;
+    min-width: 250px;
+    max-width: 350px;
+    height: 350px;
+    background-color: white;
+    text-align: center;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+
+/* dentro de las card tenemos parrafos y lsitas llamados:
+    -plan
+    -price
+    -number
+    -list
+*/
+
+/* ELEMENTOS CARD 1 y 3*/
+.card1__plan{
+    color: rgb(0, 0, 66);
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.card1__price{
+    color: rgb(0, 0, 66);
+    font-weight: bold;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card1__number{
+    color: gray;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.card1__list{
+    list-style: none;
+    color: gray;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* ELEMENTOS CARD 2 */
+.card2__plan{
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-size: 10px;
+}
+.card2__price{
+     color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.card2__number{
+    color: white;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.card2__list{
+    list-style: none;
+    color: white;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+
+
+/* BOTONES */
+.card1__button{
+    background-color: rgb(0, 0, 66);
+    color: white;
+    padding: 10px;
+    width: fit-content;
+    border: none;
+    border-radius: 20px;
+
+    align-self: center;
+}
+.card2__button{
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 66);
+    padding: 10px;
+    width: fit-content;
+    border: none;
+    border-radius: 20px;
+
+    align-self: center;
+}
+.card3__button{
+    background-color: rgb(0, 0, 66);
+    color: white;
+    padding: 10px;
+    width: fit-content;
+    border: none;
+    border-radius: 20px;
+
+    align-self: center;
+}
+
+
+
+/* TABLET */
+@media (max-width: 992px) {
+    .cards{
+        flex-wrap: wrap;
+       
+        gap: 35px;
+    }
+}
+
+
+/* MOVIL */
+@media (max-width: 576px) {
+    .cards{
+        flex-wrap: wrap;
+       
+        gap: 35px;
+    }
+}

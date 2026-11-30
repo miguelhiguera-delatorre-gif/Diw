@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de contacto</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* border: 2px solid red; */
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-image: linear-gradient(rgba(100, 70, 150, 0.5), rgba(100, 70, 150, 0.5)), url("images/bb8762216355664f35ff1590c6364c2f.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .formulario {
+            background: linear-gradient(to left, #b357ff, #f945ff, #764ba2, #667eea);
+            width: 100%;
+            max-width: 800px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            gap: 10px;
+        }
+
+        label {
+            width: 60px;
+            font-size: 13px;
+        }
+
+        input, textarea {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #aaa;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        textarea {
+            height: 50px;
+            resize: vertical;
+        }
+
+        .boton {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        button {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .fila {
+                flex-direction: column;
+                align-items: stretch;
+                /* estiro los elementos para que ocupen todo el eje x con stretch */
+            }
+
+            .campo {
+                width: 100%;
+            }
+
+            label {
+                width: 75px;
+            }
+
+            button{
+                flex: 1;
+                border: 1px solid blue;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="formulario">
+
+        <h3>Contáctanos</h3>
+
+        <form>
+
+            <div class="fila">
+
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text"  placeholder="Nombre">
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel"  placeholder="Teléfono">
+                </div>
+
+            </div>
+
+            <div class="fila">
+
+                <div class="campo">
+                    <label for="correo">Correo</label>
+                    <input type="email"  placeholder="E-mail">
+                </div>
+
+            </div>
+
+            <div class="fila">
+
+                <div class="campo">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea  placeholder="Escriba su consulta aquí:"></textarea>
+                </div>
+
+            </div>
+
+            <div class="boton">
+                <button type="submit">Enviar</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

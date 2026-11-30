@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio4</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            min-height: 260px;
+            margin: 30px auto;
+            padding: 10px 15px;
+            border-left: 20px solid #e2bd00;
+            border-right: 20px solid #eee5b9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #172d53;
+            color: white;
+            height: 35px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            font-size: 10px;
+        }
+        
+        nav a{
+            text-decoration: none;
+            color: white;
+        }
+
+        nav a:hover{
+            background-color: white;
+            color: #172d53;
+        }
+
+        main {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+            flex: 1;
+        }
+
+        .servicios {
+            display: flex;
+            flex: 1;
+            align-items: flex-start;
+        }
+
+        .servicio {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .servicio:nth-child(1) {
+            background-color: #ad683c;
+        }
+
+        .servicio:nth-child(2) {
+            background-color: #526b91;
+        }
+
+        .servicio:nth-child(3) {
+            background-color: #8193b1;
+        }
+
+        aside {
+            background-color: #d39870;
+            color: white;
+            width: 35%;
+            padding: 10px;
+            font-size: 10px;
+        }
+
+        aside h3 {
+            text-align: center;
+            margin: 0 0 5px;
+            font-weight: normal;
+        }
+
+        aside ul {
+            padding-left: 15px;
+            margin: 0;
+        }
+
+        footer {
+            background-color: #304b77;
+            color: white;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            margin-top: auto;
+        }
+
+        /* Móvil */
+
+        @media (max-width: 800px) {
+
+            .contenedor {
+                margin: 30px auto;
+                width: 90%;
+            }
+
+            header {
+                height: auto;
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px;
+            }
+
+            main {
+                flex-direction: column;
+                
+            }
+
+            aside {
+                width: 100%;
+                order: -1;
+            }
+
+            .servicios {
+                flex-direction: column;
+            }
+
+            .servicio {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <div>Nombre del Sitio</div>
+
+            <nav>
+                <a href="#">Inicio</a>
+                <a href="#">Nosotros</a>
+                <a href="#">Servicios</a>
+                <a href="#">Contacto</a>
+                
+            </nav>
+        </header>
+
+        <main>
+
+            <div class="servicios">
+
+                <div class="servicio">
+                    Servicio 1
+                </div>
+
+                <div class="servicio">
+                    Servicio 2
+                </div>
+
+                <div class="servicio">
+                    Servicio 3
+                </div>
+
+            </div>
+
+            <aside>
+                <h3>De nuestro blog</h3>
+
+                <ul>
+                    <li>Entrada 1</li>
+                    <li>Entrada 2</li>
+                    <li>Entrada 3</li>
+                    <li>Entrada 4</li>
+                    <li>Entrada 5</li>
+                </ul>
+            </aside>
+
+        </main>
+
+        <footer>
+            © Todos los derechos reservados
+        </footer>
+
+    </div>
+
+</body>
+</html>

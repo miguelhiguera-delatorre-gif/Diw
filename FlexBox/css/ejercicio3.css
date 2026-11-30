@@ -5,6 +5,7 @@
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    /* border: 2px solid red; */
 }
 
 body {
@@ -41,6 +42,11 @@ nav a:hover {
 
 .contenido__texto {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    
 }
 
 .contenido__texto > p {
