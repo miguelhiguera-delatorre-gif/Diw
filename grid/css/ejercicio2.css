@@ -1,0 +1,79 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+        background-image: linear-gradient(rgb(108, 108, 255), purple, rgb(82, 255, 82));
+        background-repeat: no-repeat;
+    }
+
+.container {
+    display: grid;
+    width: 90%;
+    height: 100vh;
+    margin: 0 auto;
+    max-width: 1000px;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, 1fr);
+
+    grid-template-areas: "header"
+        "navigation"
+        "sidebar1"
+        "main"
+        "sidebar2"
+        "footer";
+}
+
+.header {
+    grid-area: header;
+    background-color: lightblue;
+}
+
+.navigation {
+    grid-area: navigation;
+    background-color: coral;
+}
+
+.sidebar1 {
+    grid-area: sidebar1;
+    background-color: teal;
+}
+
+.main {
+    grid-area: main;
+    background-color: red;
+}
+
+.sidebar2 {
+    grid-area: sidebar2;
+    background-color: blue;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: purple;
+}
+
+
+@media (min-width: 768px) {
+
+    .container {
+        gap:5px;
+        background-color: white;
+        
+        grid-template-columns: repeat(8,1fr);
+        grid-template-rows: repeat(8, 1fr);
+        grid-template-areas: "header header header header header header header header"
+                            "sidebar1 sidebar1 navigation navigation navigation navigation navigation navigation"
+                            "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
+                            "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
+                            "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
+                            "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
+                            "sidebar1 sidebar1 main main main main sidebar2 sidebar2"  
+                            "footer footer footer footer footer footer sidebar2 sidebar2";
+    } 
+
+   
+
+}
