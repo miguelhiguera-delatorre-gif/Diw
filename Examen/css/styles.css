@@ -1,0 +1,496 @@
+@font-face {
+    font-family: 'PlusJakartaSans';
+    src: url('../fonts/PlusJakartaSans-VariableFont_wght.ttf');
+}
+
+body {
+    font-family: PlusJakartaSans;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* COLORES */
+:root {
+    --rosa: #b8336a;
+    --turquesa: #068d9d;
+    --naranja: #ff8015;
+    --gris: #484349;
+    --gris-claro: #f2f2f2;
+    --negro: #000000;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid red; */
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* No scroll horizontal*/
+html,
+body {
+    overflow-x: hidden;
+    /* overflow-y: hidden; */
+    width: 100%;
+}
+
+
+
+
+
+
+/* EMPEZAMOS CON EL HEADER */
+
+/* La barra de navegación */
+.header {
+    width: 100%;
+    padding: 10px;
+}
+
+.header__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.nav__logo {
+    padding: 5px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.nav__list {
+    gap: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--gris);
+}
+
+.nav__link:hover {
+    color: var(--rosa);
+    font-weight: bold;
+}
+
+
+/* HERO : La parte de la imagen con el texto encima */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+
+    background-image: linear-gradient(rgba(37, 37, 37, 0.5), rgba(22, 22, 22, 0.5)), url("../img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 50px;
+
+}
+
+.hero__texts {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.hero__text {
+    color: var(--blanco);
+    text-align: center;
+}
+
+.hero__btn {
+    padding: 15px;
+    align-self: center;
+    width: fit-content;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--naranja);
+    font-weight: bold;
+    margin-top: 20px;
+    color: var(--blanco);
+}
+
+
+
+
+
+
+
+/* ======================================================================================================================================================================================= */
+/* AHORA SEGUIMOS CON EL MAIN, QUE SE DIVIDIRA EN SECCIONES */
+
+/* SECCION 1 - PROXIMOS EVENTOS */
+.events {
+    padding: 40px;
+}
+
+.events__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.event__tittle {
+    color: var(--negro);
+    padding: 30px;
+}
+
+/* CONTENEDOR DE LAS TARJETAS */
+.events__cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+}
+
+/* TARJETA */
+.event__card {
+    border: 1px solid rgb(226, 226, 226);
+    border-radius: 20px;
+    width: 65%;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* IMAGEN */
+.card__img {
+    width: 100%;
+    height: 180px;
+}
+
+.card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXTO */
+.card__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px;
+}
+
+.card__circle {
+    border: 1px solid var(--turquesa);
+    color: var(--turquesa);
+    background-color: rgba(79, 255, 211, 0.5);
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 1px;
+
+}
+
+.card__line {
+    color: var(--gris-claro);
+
+}
+
+.card__organization {
+    display: flex;
+    flex-direction: row;
+
+    padding: 5px;
+}
+
+.organization__img img {
+    width: 40px;
+    border-radius: 20px;
+}
+
+
+.organization__texts {
+    display: flex;
+    flex-direction: column;
+}
+
+.organization__text1 {
+    color: var(--gris);
+}
+
+.organization__text2 {
+    color: var(--negro);
+    font-weight: bold;
+}
+
+/* ======================================================================================================================================================================================= */
+
+/* SECCION NUMERO 2 - CATEGORIAS */
+.categories {
+    width: 100%;
+    background-color: var(--gris-claro);
+}
+
+.categories__tittle {
+    color: var(--negro);
+    padding: 30px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 65%;
+    column-gap: 10px;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.card__text {
+    padding: 15px;
+}
+
+.card__text h3 {
+    margin-bottom: 10px;
+}
+
+
+
+/* SECCION 3 - LINEA ROSA */
+
+.line1 {
+    width: 100%;
+    background-color: var(--rosa);
+}
+
+.line2 {
+    width: 100%;
+    background-color: var(--turquesa);
+}
+
+.line__content {
+    height: 100px;
+    margin-top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.line__text {
+    color: white;
+}
+
+
+/* SECCION 4 - FORMULARIO */
+
+.account {
+    padding: 40px 20px;
+
+    margin-top: 50px;
+    background-color: var(--gris-claro);
+}
+
+.account__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.account__tittle {
+    color: var(--negro);
+    margin-bottom: 30px;
+}
+
+.account__form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.account__form input {
+    padding: 15px;
+    width: 250px;
+    background-color: rgb(211, 238, 247);
+    border: 0.5px solid lightgray;
+    border-radius: 5px;
+}
+
+
+.account__btn {
+    border-radius: 10px;
+    border: none;
+    background-color: var(--naranja);
+    color: white;
+    padding: 10px;
+    margin-top: 15px;
+
+}
+
+
+/* footer */
+
+.footer__elements {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer__elements a {
+    text-decoration: none;
+    color: var(--gris);
+    padding: 10px;
+}
+
+.footer__elements a:hover {
+    color: var(--rosa);
+    font-weight: bold;
+}
+
+
+
+
+/* tablet */
+@media (min-width: 768px) {
+
+    h1 {
+        font-size: 2.25rem;
+        font-weight: 800;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .header__nav {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .nav__list {
+        flex-direction: row;
+        gap: 20px;
+    }
+}
+
+/* Las 3 tarjetas una al lado de la otra */
+.events__cards {
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: stretch;
+    /* Misma altura para las 3 tarjetas */
+    gap: 25px;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.plan__card {
+    width: 32%;
+}
+
+
+.cards {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+
+}
+
+.card {
+    width: 48%;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+
+
+.footer__elements {
+    flex-direction: row;
+}
+
+
+/* desktop */
+@media (min-width: 1024px) {
+
+    .event__cards{
+        flex-direction: row;
+    }
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+}
