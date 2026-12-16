@@ -15,7 +15,7 @@ body {
     margin: 0 auto;
     max-width: 1000px;
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-rows: repeat(6,1fr);
 
     grid-template-areas: "header"
         "navigation"
@@ -65,7 +65,7 @@ body {
         grid-template-columns: repeat(8,1fr);
         grid-template-rows: repeat(8, 1fr);
         grid-template-areas: "header header header header header header header header"
-                            "sidebar1 sidebar1 navigation navigation navigation navigation navigation navigation"
+                             "sidebar1 sidebar1 navigation navigation navigation navigation navigation navigation"
                             "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
                             "sidebar1 sidebar1 main main main main sidebar2 sidebar2"
                             "sidebar1 sidebar1 main main main main sidebar2 sidebar2"

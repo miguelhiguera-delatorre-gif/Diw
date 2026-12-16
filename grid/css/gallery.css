@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Distressed&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* border: 2px solid red; */
+}
+
+body {
+    background: linear-gradient(to right, #f58037, #f2fcfe); 
+    font-family: 'Rubik Distressed', cursive;
+}
+
+/* contenedor principal */
+.gallery{
+    width: 90%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+/* título */
+.gallery__title{
+    font-size: 2.6rem;
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+/* grid container */
+.gallery__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap:25px;
+}
+
+.gallery__figure{
+    height: 350px;
+}
+
+/* imágenes responsive */
+.gallery__img {
+    height: 100%;
+    width: 100%;  
+    object-fit: cover;
+    display: block;
+}
