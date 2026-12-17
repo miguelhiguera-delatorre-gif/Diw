@@ -1,31 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
+
+<!-- ==========================================
+     1. CABECERA Y METADATOS
+     ========================================== -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto</title>
     <link rel="stylesheet" href="css/ejercicio4.css">
 </head>
+
 <body>
 
+    <!-- ==========================================
+         2. CONTENEDOR PRINCIPAL (GRID)
+         ========================================== -->
     <main class="contenedor">
 
+        <!-- ======================================
+             2.1. SECCIÓN DE LA ILUSTRACIÓN
+             ====================================== -->
         <div class="imagen">
             <img src="illustration.svg" alt="Personas y ubicaciones">
         </div>
 
-        <form class="formulario">
+        <!-- ======================================
+             2.2. SECCIÓN DEL FORMULARIO
+             ====================================== -->
+        <form class="formulario" action="#" method="post">
 
+            <!-- Encabezado y línea decorativa -->
             <h1>We keep in touch</h1>
-
             <div class="linea"></div>
 
-            <input type="text" placeholder="Your name">
+            <!-- Campos de entrada -->
+            <input type="text" name="nombre" placeholder="Your name" aria-label="Your name" required>
+            <input type="email" name="email" placeholder="Your e-mail" aria-label="Your e-mail" required>
+            <textarea name="mensaje" placeholder="Message..." aria-label="Message" required></textarea>
 
-            <input type="email" placeholder="Your e-mail">
-
-            <textarea placeholder="Message..."></textarea>
-
+            <!-- Botón de envío -->
             <button type="submit">Send now</button>
 
         </form>

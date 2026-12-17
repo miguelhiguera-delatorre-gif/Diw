@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios CSS Grid</title>
+
+    <style>
+
+        /* VARIABLES */
+        :root {
+            --azul: #6464ff;
+            --morado: #642b73;
+            --rosa: #c6426e;
+            --amarillo: #ffce00;
+            --gris: #eeeeee;
+            --blanco: #ffffff;
+        }
+
+        /* ESTILOS GENERALES */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-color: var(--gris);
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        section {
+            background-color: white;
+            padding: 30px;
+            margin: 40px auto;
+            width: 90%;
+            border-radius: 10px;
+        }
+
+
+        /* =====================================
+           EJERCICIO 1: GALERIA CON GRID-AREA
+        ===================================== */
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 150px);
+            gap: 15px;
+
+            grid-template-areas:
+                "uno uno dos"
+                "tres cuatro dos"
+                "cinco cuatro seis";
+        }
+
+        .galeria div {
+            background-color: var(--azul);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .galeria div:nth-child(1) {
+            grid-area: uno;
+            background-color: var(--morado);
+        }
+
+        .galeria div:nth-child(2) {
+            grid-area: dos;
+            background-color: var(--rosa);
+        }
+
+        .galeria div:nth-child(3) {
+            grid-area: tres;
+        }
+
+        .galeria div:nth-child(4) {
+            grid-area: cuatro;
+            background-color: var(--morado);
+        }
+
+        .galeria div:nth-child(5) {
+            grid-area: cinco;
+            background-color: var(--rosa);
+        }
+
+        .galeria div:nth-child(6) {
+            grid-area: seis;
+        }
+
+
+        /* =====================================
+           EJERCICIO 2: GALERIA CON SPAN
+           SIN UTILIZAR GRID-AREA
+        ===================================== */
+
+        .galeria-span {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(4, 100px);
+            grid-auto-rows: 100px;
+            gap: 15px;
+
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        .galeria-span div {
+            background-color: var(--azul);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .galeria-span div:nth-child(1) {
+            grid-row: 1;
+            grid-column: 1;
+        }
+
+        .galeria-span div:nth-child(2) {
+            grid-row: 1;
+            grid-column: 2;
+        }
+
+        .galeria-span div:nth-child(3) {
+            grid-row: 1;
+            grid-column: 3;
+        }
+
+        .galeria-span div:nth-child(4) {
+            grid-row: 2 / span 2;
+            grid-column: 1;
+            background-color: var(--morado);
+        }
+
+        .galeria-span div:nth-child(5) {
+            grid-row: 2 / span 2;
+            grid-column: 2 / span 2;
+            background-color: var(--rosa);
+        }
+
+        .galeria-span div:nth-child(6) {
+            grid-row: 4;
+            grid-column: 1;
+        }
+
+        .galeria-span div:nth-child(7) {
+            grid-row: 4;
+            grid-column: 2;
+        }
+
+        .galeria-span div:nth-child(8) {
+            grid-row: 4;
+            grid-column: 3;
+        }
+
+
+        /* =====================================
+           EJERCICIO 3: CARDS DE PRODUCTOS
+        ===================================== */
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .producto {
+            border: 1px solid #cccccc;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background-color: var(--gris);
+        }
+
+        .producto h3 {
+            margin: 15px 0;
+        }
+
+        .producto p {
+            color: #555555;
+        }
+
+        .producto button {
+            background-color: var(--azul);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+        }
+
+
+        /* =====================================
+           EJERCICIO 4: LAYOUT COMPLETO
+        ===================================== */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 100px 60px 400px 80px;
+            gap: 15px;
+        }
+
+        .layout header {
+            grid-row: 1;
+            grid-column: 1 / span 2;
+            background-color: var(--morado);
+        }
+
+        .layout nav {
+            grid-row: 2;
+            grid-column: 1 / span 2;
+            background-color: var(--rosa);
+        }
+
+        .layout main {
+            grid-row: 3;
+            grid-column: 1;
+            background-color: var(--azul);
+        }
+
+        .layout aside {
+            grid-row: 3;
+            grid-column: 2;
+            background-color: var(--amarillo);
+        }
+
+        .layout footer {
+            grid-row: 4;
+            grid-column: 1 / span 2;
+            background-color: var(--morado);
+        }
+
+        .layout header,
+        .layout nav,
+        .layout main,
+        .layout aside,
+        .layout footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+
+        /* =====================================
+           RESPONSIVE: MOVILES
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            /* GALERIA */
+            .galeria {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(3, 120px);
+
+                grid-template-areas:
+                    "uno uno"
+                    "dos tres"
+                    "cuatro cinco";
+            }
+
+            .galeria div:nth-child(6) {
+                display: none;
+            }
+
+            /* SPAN */
+            .galeria-span {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(5, 100px);
+            }
+
+            .galeria-span div {
+                grid-row: auto;
+                grid-column: auto;
+            }
+
+            .galeria-span div:nth-child(4),
+            .galeria-span div:nth-child(5) {
+                grid-row: span 2;
+            }
+
+            .galeria-span div:nth-child(5) {
+                grid-column: span 2;
+            }
+
+            /* PRODUCTOS */
+            .productos {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            /* LAYOUT */
+            .layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: 80px 60px 300px 200px 80px;
+            }
+
+            .layout header,
+            .layout nav,
+            .layout main,
+            .layout aside,
+            .layout footer {
+                grid-column: 1;
+                grid-row: auto;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>REPASO CSS GRID</h1>
+
+
+    <!-- =====================================
+         EJERCICIO 1: GALERIA GRID-AREA
+    ====================================== -->
+
+    <section>
+        <h2>1. Galería con Grid Area</h2>
+
+        <div class="galeria">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+            <div>5</div>
+            <div>6</div>
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         EJERCICIO 2: GALERIA CON SPAN
+    ====================================== -->
+
+    <section>
+        <h2>2. Galería con Grid Row y Column</h2>
+
+        <div class="galeria-span">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+            <div>5</div>
+            <div>6</div>
+            <div>7</div>
+            <div>8</div>
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         EJERCICIO 3: CARDS DE PRODUCTOS
+    ====================================== -->
+
+    <section>
+        <h2>3. Cards de productos</h2>
+
+        <div class="productos">
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 1">
+                <h3>Producto 1</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 2">
+                <h3>Producto 2</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 3">
+                <h3>Producto 3</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 4">
+                <h3>Producto 4</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 5">
+                <h3>Producto 5</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+            <article class="producto">
+                <img src="https://placehold.co/300x150" alt="Producto 6">
+                <h3>Producto 6</h3>
+                <p>Descripción del producto</p>
+                <button>Comprar</button>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         EJERCICIO 4: LAYOUT COMPLETO
+    ====================================== -->
+
+    <section>
+        <h2>4. Layout completo</h2>
+
+        <div class="layout">
+
+            <header>HEADER</header>
+
+            <nav>NAV</nav>
+
+            <main>MAIN</main>
+
+            <aside>SIDEBAR</aside>
+
+            <footer>FOOTER</footer>
+
+        </div>
+    </section>
+
+</body>
+</html>

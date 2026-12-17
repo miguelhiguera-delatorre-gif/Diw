@@ -1,0 +1,87 @@
+/* ========================================================= */
+/* GALERIA */
+
+.gallery {
+    padding: 2rem;
+}
+
+/* titulo */
+
+.gallery__title {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* contenedor grid */
+
+.gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, 120px);
+    gap: 5px;
+
+    grid-template-areas:
+        "uno dos"
+        "tres dos"
+        "tres cuatro"
+        "cinco cuatro"
+        "seis siete";
+}
+
+/* imagenes */
+
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* asignamos cada imagen a su area */
+
+.gallery__item--1 {
+    grid-area: uno;
+}
+
+.gallery__item--2 {
+    grid-area: dos;
+}
+
+.gallery__item--3 {
+    grid-area: tres;
+}
+
+.gallery__item--4 {
+    grid-area: cuatro;
+}
+
+.gallery__item--5 {
+    grid-area: cinco;
+}
+
+.gallery__item--6 {
+    grid-area: seis;
+}
+
+.gallery__item--7 {
+    grid-area: siete;
+}
+
+
+@media (min-width: 768px) {
+    .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 120px);
+    gap: 5px;
+        /* "uno dos"
+        "tres dos"
+        "tres cuatro"
+        "cinco cuatro"
+        "seis siete"; */
+
+    grid-template-areas:
+        "uno cuatro tres"
+        "dos cinco tres"
+        "dos seis siete";
+}
+}

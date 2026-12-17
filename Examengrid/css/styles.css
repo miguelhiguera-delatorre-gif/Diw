@@ -1,0 +1,328 @@
+
+/* ========================================================= */
+/* VARIABLES */
+
+:root {
+    --azul: #037bc0;
+    --verde: #8cbc00;
+    --gris: #333333;
+    --gris-claro: #e1e1e1;
+    --negro: #000000;
+    --blanco: #ffffff;
+}
+
+/* ========================================================= */
+/* CONFIGURACION GENERAL */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: 'PlayfairDisplay';
+    src: url('../fonts/Raleway-Regular.ttf');
+}
+
+body {
+    font-family: 'PlayfairDisplay', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ========================================================= */
+/* HEADER */
+
+header {
+    width: 100%;
+}
+
+/* titulo principal */
+
+.header__tittle {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.azul {
+    color: var(--azul);
+}
+
+/* menu de navegacion */
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    border-top: 1px solid var(--gris-claro);
+    gap: 10px;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--gris);
+    font-weight: bold;
+}
+
+/* ========================================================= */
+/* HERO */
+
+.hero {
+    min-height: 24rem;
+    background-image: url("../img/principal.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================================= */
+/* CATEGORIAS DE PRODUCTOS */
+
+.products__categories {
+    padding: 2rem;
+}
+
+/* titulo de la seccion */
+
+.products__categories__tittle {
+    text-align: center;
+    padding: 1.5rem;
+    font-weight: bold;
+}
+
+/* cada categoria */
+
+.products__categories__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* imagen de la categoria */
+
+.card__img {
+    width: 100%;
+}
+
+.card__img img {
+    width: 100%;
+    height: auto;
+}
+
+/* nombre de la categoria */
+
+.card__text {
+    padding: 2rem;
+    text-align: center;
+}
+
+/* ========================================================= */
+/* SOBRE NOSOTROS */
+
+.about__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* imagen */
+
+.about__card__img {
+    width: 100%;
+}
+
+.about__card__img img {
+    width: 100%;
+    height: auto;
+}
+
+/* texto con fondo azul */
+
+.about__card__text {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--azul);
+    color: var(--blanco);
+    gap: 30px;
+    padding: 2rem;
+    width: 100%;
+}
+
+/* ========================================================= */
+/* NUESTROS PRODUCTOS */
+
+.products {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* titulo */
+
+.products__tittle {
+    text-align: center;
+    padding: 1rem;
+}
+
+/* tarjeta completa del producto */
+
+.product__card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* imagen del producto */
+
+.products__card__img {
+    width: 100%;
+}
+
+.products__card__img img {
+    width: 100%;
+    height: auto;
+}
+
+/* informacion del producto */
+
+.products__card__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--azul);
+    color: var(--blanco);
+    padding: 2rem;
+}
+
+/* boton */
+
+.text__btn {
+    background-color: var(--verde);
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+    color: var(--blanco);
+    width: 100%;
+}
+
+/* ========================================================= */
+/* FOOTER */
+
+.footer__items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+    padding: 3rem 2rem;
+}
+
+/* apartados del footer */
+
+.footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* titulos del footer */
+
+.footer__tittle {
+    margin-bottom: 10px;
+}
+
+
+/* ========================================================= */
+/* DESKTOP */
+
+@media (min-width: 768px) {
+
+    /* HEADER */
+    .nav__list {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    /* CATEGORIAS */
+    .products__categories {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .products__categories__tittle {
+        width: 100%;
+    }
+
+    .products__categories__card {
+        width: 30%;
+    }
+
+    /* SOBRE NOSOTROS */
+    .about__card {
+        flex-direction: row;
+    }
+
+    .about__card__img,
+    .about__card__text {
+        width: 50%;
+    }
+
+    /* PRODUCTOS */
+    .product__card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .products__card__img,
+    .products__card__text {
+        width: 50%;
+    }
+
+    .products__card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    }
+
+    /* FOOTER */
+    .footer__items {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+    }
+
+}

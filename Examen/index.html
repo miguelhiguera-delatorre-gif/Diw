@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -10,284 +11,327 @@
 
 <body>
 
+    <!-- HEADER Y NAVEGACION -->
     <header class="header">
+
         <div class="container">
-            <div class="header__content">
-                <!-- NAV: TODA LA PARTE DE LA NAVEGACIÓN DE ARRIBA -->
-                <div class="header__nav">
-                    <!-- ICONO -->
-                    <div class="nav__logo">
-                        <img src="img/logo.png">
-                    </div>
-                    <!-- ENLACES -->
-                    <nav class="nav__list">
-                        <a href="#" class="nav__link">Crear Grupo</a>
-                        <a href="#" class="nav__link">Iniciar Sesión</a>
-                        <a href="#" class="nav__link">Registrarse</a>
-                    </nav>
+
+            <div class="header__nav">
+
+                <!-- LOGO -->
+                <div class="nav__logo">
+                    <img src="img/logo.png" alt="Logo">
                 </div>
 
-                <!-- HERO: TODA LA PARTE DE DEBAJO DE LA BARRA DE NAVEGACION -->
-                <div class="hero">
-                    <!-- TEXTO y BOTON -->
-                    <div class="hero__texts">
-                        <h1 class="hero__text">Encuentra o crea un </h1>
-                        <h1 class="hero__text"> grupo para</h1>
-                        <h1 class="hero__text"> compartir lo que</h1>
-                        <h1 class="hero__text">te gusta</h1>
-                        <button class="hero__btn">Obtener una cuenta</button>
-                    </div>
-                </div>
+                <!-- ENLACES -->
+                <nav class="nav__list">
+                    <a href="#" class="nav__link">Crear Grupo</a>
+                    <a href="#" class="nav__link">Iniciar Sesión</a>
+                    <a href="#" class="nav__link">Registrarse</a>
+                </nav>
+
             </div>
+
         </div>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero__texts">
+                <h1 class="hero__text">
+                    Encuentra o crea un grupo para compartir lo que te gusta
+                </h1>
+
+                <a href="#" class="hero__btn">Obtener una cuenta</a>
+            </div>
+
+        </section>
+
     </header>
 
 
-
-
-    <!-- MAIN Y SECTIONS -->
-
     <main>
-        <!-- PRIMERA SECCION - EVENTS -->
+
+        <!-- SECCION 1 - PROXIMOS EVENTOS -->
         <section class="events">
+
             <div class="container">
-                <div class="events__content">
 
-                    <h1 class="event__tittle">PRÓXIMOS EVENTOS</h1>
+                <h2 class="event__tittle">PRÓXIMOS EVENTOS</h2>
 
-                    <!-- CONTENEDOR DE LAS TARJETAS -->
-                    <div class="events__cards">
+                <!-- TARJETAS -->
+                <div class="events__cards">
 
-                        <!-- TARJETA 1 -->
-                        <div class="event__card">
+                    <!-- TARJETA 1 -->
+                    <article class="event__card">
 
-                            <div class="card__img">
-                                <img src="img/evento1.jpg">
-                            </div>
-
-                            <div class="card__text">
-                                <div class="card__circle">Jueves, 3 de diciembre</div>
-                                <h3 class="card__tittle">Hackaton intercentros</h3>
-                                <div class="card__line">
-                                    <hr>
-                                </div>
-                                <div class="card__organization">
-                                    <div class="organization__img">
-                                        <img src="img/perfil1.jpg">
-                                    </div>
-                                    <div class="organization__texts">
-                                        <div class="organization__text1">Organizado por:</div>
-                                        <div class="organization__text2">Ayuntamiento</div>
-                                    </div>
-                                </div>
-
-                            </div>
-
+                        <div class="card__img">
+                            <img src="img/evento1.jpg" alt="Hackaton">
                         </div>
 
-                        <!-- TARJETA 2 -->
-                        <div class="event__card">
+                        <div class="event__text">
 
-                            <div class="card__img">
-                                <img src="img/evento2.jpg">
-                            </div>
+                            <div class="card__circle">Jueves, 3 de diciembre</div>
 
-                            <div class="card__text">
-                                <div class="card__circle">Viernes, 4 de noviembre</div>
-                                <h3 class="card__tittle">Programación web</h3>
-                                <div class="card__line">
-                                    <hr>
-                                </div>
-                                <div class="card__organization">
-                                    <div class="organization__img">
-                                        <img src="img/perfil2.jpg">
-                                    </div>
-                                    <div class="organization__texts">
-                                        <div class="organization__text1"> Organizado por:</div>
-                                        <div class="organization__text2">IES Ruiz Gijon</div>
-                                    </div>
+                            <h3>Hackaton intercentros</h3>
+
+                            <hr>
+
+                            <div class="card__organization">
+                                <img src="img/perfil1.jpg" alt="Perfil organizador">
+
+                                <div class="organization__texts">
+                                    <p>Organizado por:</p>
+                                    <strong>Ayuntamiento</strong>
                                 </div>
                             </div>
 
                         </div>
 
-                        <!-- TARJETA 3 -->
-                        <div class="event__card">
+                    </article>
 
-                            <div class="card__img">
-                                <img src="img/evento3.jpg">
-                            </div>
 
-                            <div class="card__text">
-                                <div class="card__circle">Sabado 12 de diciembre</div>
-                                <h3 class="card__tittle">Pizza paso a paso</h3>
-                                <div class="card__line">
-                                    <hr>
-                                </div>
-                                <div class="card__organization">
-                                    <div class="organization__img">
-                                        <img src="img/perfil3.jpg">
-                                    </div>
-                                    <div class="organization__texts">
-                                        <div class="organization__text1">Organizado por:</div>
-                                        <div class="organization__text2">Massimo Dutti</div>
-                                    </div>
+                    <!-- TARJETA 2 -->
+                    <article class="event__card">
+
+                        <div class="card__img">
+                            <img src="img/evento2.jpg" alt="Programacion web">
+                        </div>
+
+                        <div class="event__text">
+
+                            <div class="card__circle">Viernes, 4 de noviembre</div>
+
+                            <h3>Programación web</h3>
+
+                            <hr>
+
+                            <div class="card__organization">
+                                <img src="img/perfil2.jpg" alt="Perfil organizador">
+
+                                <div class="organization__texts">
+                                    <p>Organizado por:</p>
+                                    <strong>IES Ruiz Gijón</strong>
                                 </div>
                             </div>
 
                         </div>
 
-                    </div>
+                    </article>
+
+
+                    <!-- TARJETA 3 -->
+                    <article class="event__card">
+
+                        <div class="card__img">
+                            <img src="img/evento3.jpg" alt="Pizza">
+                        </div>
+
+                        <div class="event__text">
+
+                            <div class="card__circle">Sábado, 12 de diciembre</div>
+
+                            <h3>Pizza paso a paso</h3>
+
+                            <hr>
+
+                            <div class="card__organization">
+                                <img src="img/perfil3.jpg" alt="Perfil organizador">
+
+                                <div class="organization__texts">
+                                    <p>Organizado por:</p>
+                                    <strong>Massimo Dutti</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+
                 </div>
+
             </div>
+
         </section>
 
 
-
-        <hr>
-        <!-- SECCION NUMERO 2 - CATEGORÍAS -->
-
+        <!-- SECCION 2 - CATEGORIAS -->
         <section class="categories">
+
             <div class="container">
-                <h1 class="categories__tittle">CATEGORÍAS</h1>
-                <!-- Cards -->
+
+                <h2 class="categories__tittle">CATEGORÍAS</h2>
+
+                <!-- TARJETAS -->
                 <div class="cards">
-                    <!-- card 1-->
-                    <div class="card">
-                        <img src="img/categoria_1.jpg">
-                        <div class="card__text">
+
+                    <article class="card">
+                        <img src="img/categoria_1.jpg" alt="Categoría 1">
+                        <div class="category__text">
                             <h3>Tarjeta 1</h3>
                         </div>
-                    </div>
-                    <!-- card 2-->
-                    <div class="card">
-                        <img src="img/categoria_2.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_2.jpg" alt="Categoría 2">
+                        <div class="category__text">
                             <h3>Tarjeta 2</h3>
                         </div>
-                    </div>
-                    <!-- card 3-->
-                    <div class="card">
-                        <img src="img/categoria_3.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_3.jpg" alt="Categoría 3">
+                        <div class="category__text">
                             <h3>Tarjeta 3</h3>
                         </div>
-                    </div>
-                    <!-- card 4-->
-                    <div class="card">
-                        <img src="img/categoria_4.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_4.jpg" alt="Categoría 4">
+                        <div class="category__text">
                             <h3>Tarjeta 4</h3>
                         </div>
-                    </div>
-                    <!-- card 5-->
-                    <div class="card">
-                        <img src="img/categoria_5.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_5.jpg" alt="Categoría 5">
+                        <div class="category__text">
                             <h3>Tarjeta 5</h3>
                         </div>
-                    </div>
-                    <!-- card 6-->
-                    <div class="card">
-                        <img src="img/categoria_12.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_12.jpg" alt="Categoría 6">
+                        <div class="category__text">
                             <h3>Tarjeta 6</h3>
                         </div>
-                    </div>
-                    <!-- card 7-->
-                    <div class="card">
-                        <img src="img/categoria_11.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_11.jpg" alt="Categoría 7">
+                        <div class="category__text">
                             <h3>Tarjeta 7</h3>
                         </div>
-                    </div>
-                    <!-- card 8-->
-                    <div class="card">
-                        <img src="img/categoria_2.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_2.jpg" alt="Categoría 8">
+                        <div class="category__text">
                             <h3>Tarjeta 8</h3>
                         </div>
-                    </div>
-                    <!-- card 9-->
-                    <div class="card">
-                        <img src="img/categoria_9.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_9.jpg" alt="Categoría 9">
+                        <div class="category__text">
                             <h3>Tarjeta 9</h3>
                         </div>
-                    </div>
-                    <!-- card 10-->
-                    <div class="card">
-                        <img src="img/categoria_10.jpg">
-                        <div class="card__text">
+                    </article>
+
+                    <article class="card">
+                        <img src="img/categoria_10.jpg" alt="Categoría 10">
+                        <div class="category__text">
                             <h3>Tarjeta 10</h3>
                         </div>
-                    </div>
+                    </article>
+
                 </div>
+
             </div>
+
         </section>
 
 
-
-        <!-- SIGUIENTE SECCION - LINEAS-->
-        <!-- SECCION 3 - LINEA  -->
+        <!-- SECCION 3 - LINEAS DE COLORES -->
         <section class="lines">
-            <div class="container">
-                <div class="line__content">
-                <div class="line1">
-                    <div class="container">
-                        <div class="line__content">
-                            <h3 class="line__text">Crea un grupo </h3>
-                            <p class="line__text"> Comparte con otras personas</p>
-                        </div>
+
+            <!-- LINEA ROSA -->
+            <div class="line1">
+
+                <div class="container">
+                    <div class="line__content">
+                        <h3 class="line__text">Crea un grupo</h3>
+                        <p class="line__text">Comparte con otras personas</p>
                     </div>
                 </div>
 
-                <div class="line2">
-                    <div class="container">
-                        <div class="line__content">
-                            <h3 class="line__text">Unete a un grupo</h3>
-                            <p class="line__text">Unete y conoce a otras personas</p>
-                        </div>
+            </div>
+
+            <!-- LINEA TURQUESA -->
+            <div class="line2">
+
+                <div class="container">
+                    <div class="line__content">
+                        <h3 class="line__text">Únete a un grupo</h3>
+                        <p class="line__text">Únete y conoce a otras personas</p>
                     </div>
                 </div>
-                </div>
+
             </div>
+
         </section>
 
-      
+
         <!-- SECCION 4 - FORMULARIO -->
         <section class="account">
-            <div class="container">
-                <div class="account__content">
-                    <h3 class="account__tittle">Crea una cuenta GRATIS</h3>
 
-                    <div class="account__form">
-                        Nombre
-                        <input type="text" placeholder="Introduce tu nombre">
-                        Email
-                        <input type="email" placeholder="Introduce tu nombre"> 
-                        Contraseña 
-                        <input type="password" placeholder="Introduce tu contraseña">
-                        <input type="checkbox">Acepto los <a href="#">Terminos y condiciones</a>
-                        <button class="account__btn">Enviar</button>
-                    </div>
+            <div class="container">
+
+                <div class="account__content">
+
+                    <h2 class="account__tittle">Crea una cuenta GRATIS</h2>
+
+                    <form class="account__form">
+
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre"
+                            placeholder="Introduce tu nombre">
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email"
+                            placeholder="Introduce tu email">
+
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password"
+                            placeholder="Introduce tu contraseña">
+
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad"
+                            placeholder="Introduce tu ciudad">
+
+                        <div class="account__checkbox">
+                            <input type="checkbox" id="condiciones" name="condiciones">
+                            <label for="condiciones">
+                                Acepto los <a href="#">Términos y condiciones</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="account__btn">Enviar</button>
+
+                    </form>
+
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
 
+    <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container">
-            <div class="footer__content">
-                <div class="footer__elements">
-                    <a href="">Crear grupo</a>
-                    <a href="">Iniar sesión</a>
-                    <a href="">Registrarse</a>
-                </div>
+
+            <div class="footer__elements">
+                <a href="#">Crear grupo</a>
+                <a href="#">Iniciar sesión</a>
+                <a href="#">Registrarse</a>
             </div>
+
         </div>
+
     </footer>
 
 </body>

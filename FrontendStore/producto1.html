@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Store - React JS</title>
+
+    <!-- Font Awesome antes que tu CSS (cambia el nombre si el tuyo es distinto) -->
+    <link rel="stylesheet" href="css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header__img">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Frontend Store">
+            </a>
+        </div>
+
+        <nav class="header__nav">
+            <a href="index.html" class="nav__link">Tienda</a>
+            <a href="nosotros.html" class="nav__link">Nosotros</a>
+            <!-- nav__link--activo pinta el carrito en amarillo igual que en el diseño -->
+            <a href="#" class="nav__link nav__link--activo" aria-label="Carrito de compras">
+                <i class="fas fa-shopping-cart nav__icono" aria-hidden="true"></i>
+            </a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <h1 class="main__titulo">React JS</h1>
+
+        <section class="camisa">
+
+            <img class="camisa__imagen" src="img/3.jpg" alt="Camiseta React JS">
+
+            <div class="camisa__contenido">
+
+                <p class="camisa__texto">
+                    Maecenas consectetur ultricies mi vel venenatis. Curabitur risus
+                    tellus, congue non tellus at, semper dapibus turpis. Duis
+                    pellentesque, risus sit amet placerat porttitor, tortor augue volutpat
+                    ante, non dignissim odio ligula at arcu.
+                </p>
+
+                <form class="formulario">
+
+                    <!-- disabled selected deja el texto elegido por defecto pero impide enviarlo -->
+                    <select class="formulario__campo">
+                        <option disabled selected>-- Seleccionar Talla --</option>
+                        <option value="S">Chica</option>
+                        <option value="M">Mediana</option>
+                        <option value="L">Grande</option>
+                    </select>
+
+                    <!-- min="1" evita cantidades negativas o cero -->
+                    <input class="formulario__campo" type="number" placeholder="Cantidad" min="1">
+
+                    <input class="formulario__submit" type="submit" value="Agregar al carrito">
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer__texto">Frontend Store - Todos los derechos reservados &copy; 2021</p>
+    </footer>
+
+</body>
+
+</html>

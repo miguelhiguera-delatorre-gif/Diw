@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Le dice al navegador el idioma de la web (ayuda a lectores de pantalla y evita que salga el traductor automático) -->
+<html lang="es">
+
+<head>
+    <!-- Permite que se vean bien tildes, la ñ y el símbolo € sin caracteres raros -->
+    <meta charset="UTF-8">
+    <!-- Hace que en móvil la página use el ancho real de la pantalla en vez de verse "alejada" como un PC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Store - Nosotros</title>
+
+    <!--
+        ORDEN CRÍTICO: Font Awesome va ANTES que tu CSS.
+        Así tus estilos de nosotros.css (tamaño, color, hover...) pueden sobrescribir a los de la librería por cascada.
+        Cambia "fontawesome-all.min.css" por el nombre exacto del archivo que tienes en tu carpeta css.
+        Ojo: no muevas la carpeta "webfonts" de sitio, porque este CSS la busca automáticamente con "../webfonts/...".
+    -->
+    <link rel="stylesheet" href="css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="css/nosotros.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header__img">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Frontend Store">
+            </a>
+        </div>
+
+        <nav class="header__nav">
+            <a href="index.html" class="nav__link">Tienda</a>
+
+            <!--
+                Metodología BEM: el doble guion (--) indica un "modificador" (una variante del enlace base).
+                Conserva "nav__link" para heredar fuente/tamaño/espaciado y añade "nav__link--activo" solo para pintarlo amarillo.
+            -->
+            <a href="nosotros.html" class="nav__link nav__link--activo">Nosotros</a>
+
+            <!--
+                Como este enlace solo lleva un icono y no tiene texto visible:
+                - aria-label explica qué hace el enlace a lectores de pantalla.
+                - En Font Awesome 5 SIEMPRE van dos clases juntas: el estilo (fas/far/fab) + el nombre del icono (fa-...).
+                - "fas" = Font Awesome Solid (tira de fa-solid-900).
+                - "aria-hidden='true'" evita que un lector de pantalla intente leer el carácter raro de la fuente de iconos.
+            -->
+            <a href="#" class="nav__link" aria-label="Carrito de compras">
+                <i class="fas fa-shopping-cart nav__icono" aria-hidden="true"></i>
+            </a>
+        </nav>
+
+    </header>
+
+    <main class="main">
+
+        <h1 class="main__titulo">Nosotros</h1>
+
+        <section class="nosotros">
+
+            <!-- El tope de ancho (max-width) y el centrado (margin: 0 auto) se controlan desde CSS, no en el HTML -->
+            <img class="nosotros__imagen" src="img/nosotros.jpg" alt="Chica con camiseta Redux">
+
+            <div class="nosotros__contenido">
+                <p class="nosotros__texto">
+                    Nam nec metus a risus auctor congue nec non felis. Donec eu diam facilisis,
+                    semper nisl sed, ultricies ligula. Duis convallis tortor eu mi interdum feugiat.
+                    Pellentesque diam dolor, dignissim sit amet metus vitae, viverra dapibus
+                    odio. Mauris lobortis odio nisi, ut pulvinar nisi accumsan non. Aliquam vitae
+                    diam elementum ipsum gravida mattis. Nulla facilisi. Etiam eu urna at arcu
+                    dignissim tempor. Vestibulum ultrices ex ante, quis gravida metus vehicula
+                    nec. Donec interdum ultricies diam, congue dictum libero auctor quis.
+                </p>
+
+                <p class="nosotros__texto">
+                    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere
+                    cubilia curae; Proin porta pretium felis, ac semper nulla pellentesque sed.
+                    Morbi condimentum mauris orci. In blandit et dolor vel consequat. Cras urna
+                    odio, euismod sit amet mauris a, varius dignissim neque.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="comprar">
+
+            <h2 class="comprar__titulo">¿Por qué comprar con nosotros?</h2>
+
+            <div class="bloques">
+
+                <!--
+                    Usamos <article> en cada bloque porque cada ventaja tiene sentido por sí sola (icono + título + texto).
+                    Recuerda que los 4 quedan en 2x2 porque ".bloques" tiene display: grid y grid-template-columns: repeat(2, 1fr).
+                -->
+                <article class="bloque">
+                    <!-- "fas" = estilo sólido/relleno (fa-solid-900). Añadimos "bloque__icono" para darle tamaño y color en nuestro CSS -->
+                    <i class="fas fa-euro-sign bloque__icono" aria-hidden="true"></i>
+                    <h3 class="bloque__titulo">El mejor precio</h3>
+                    <p class="bloque__texto">
+                        Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+                        posuere cubilia curae; Proin porta pretium felis
+                    </p>
+                </article>
+
+                <article class="bloque">
+                    <!--
+                        OJO AQUÍ: lleva "fab" (Brands), NO "fas".
+                        Al ser un logotipo de marca (CSS3), solo existe en fa-brands-400. Si pones "fas", te saldrá un cuadrado vacío.
+                    -->
+                    <i class="fab fa-css3-alt bloque__icono" aria-hidden="true"></i>
+                    <h3 class="bloque__titulo">Para desarrolladores</h3>
+                    <p class="bloque__texto">
+                        Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+                        posuere cubilia curae; Proin porta pretium felis
+                    </p>
+                </article>
+
+                <article class="bloque">
+                    <!-- "fas" = icono relleno con líneas de velocidad (está en fa-solid-900) -->
+                    <i class="fas fa-shipping-fast bloque__icono" aria-hidden="true"></i>
+                    <h3 class="bloque__titulo">Envío gratis</h3>
+                    <p class="bloque__texto">
+                        Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+                        posuere cubilia curae; Proin porta pretium felis
+                    </p>
+                </article>
+
+                <article class="bloque">
+                    <!--
+                        OJO AQUÍ: lleva "far" (Regular = solo contorno/borde, fa-regular-400).
+                        Si pusieras "fas", saldría el círculo completamente blanco con el check recortado dentro.
+                    -->
+                    <i class="far fa-check-circle bloque__icono" aria-hidden="true"></i>
+                    <h3 class="bloque__titulo">La mejor calidad</h3>
+                    <p class="bloque__texto">
+                        Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+                        posuere cubilia curae; Proin porta pretium felis
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <!-- "&copy;" es una entidad HTML: el navegador la convierte en el símbolo © sin depender de copiarlo y pegarlo -->
+        <p class="footer__texto">Frontend Store - Todos los derechos reservados &copy; 2021</p>
+    </footer>
+
+</body>
+
+</html>

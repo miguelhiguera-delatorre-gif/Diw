@@ -1,127 +1,194 @@
+/* ==========================================
+   1. RESET GLOBAL Y ESTILOS BASE
+   ========================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #222;
+    background-color: #ffffff;
+}
+
+/* ==========================================
+   2. CONTENEDOR PRINCIPAL (MÓVIL POR DEFECTO)
+   ========================================== */
 .contenedor {
     display: grid;
 
-    /* 2 filas y 1 columna */
+    /* 1 columna y 2 filas: arriba la imagen, abajo el formulario */
     grid-template-columns: 1fr;
     grid-template-rows: 280px auto;
+
+    width: 100%;
+    min-height: 100vh;
 }
 
+/* ==========================================
+   3. SECCIÓN DE LA IMAGEN
+   ========================================== */
 .imagen {
     grid-column: 1;
     grid-row: 1;
-    background: linear-gradient(150deg, #514bea 75%, white 75%);
 
+    /* minmax(0, 1fr) impide que la imagen ensanche o estire la celda */
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     place-items: center;
-    
+
+    min-width: 0;
+    min-height: 0;
+    padding: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(150deg, #514bea 75%, #ffffff 75%);
 }
 
 .imagen img {
-    width: 90%;
-    height: 80%;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
     object-fit: contain;
 }
 
+/* ==========================================
+   4. SECCIÓN DEL FORMULARIO
+   ========================================== */
 .formulario {
     grid-column: 1;
     grid-row: 2;
 
+    /* 1 columna y 6 filas para cada elemento */
     display: grid;
-
-    /* 6 filas y 1 columna */
     grid-template-columns: 1fr;
     grid-template-rows: auto 5px 55px 55px 150px 55px;
+    gap: 24px;
+    align-content: start;
 
-    gap: 30px;
-    padding: 20px;
+    padding: 30px 20px;
 }
 
+/* --- 4.1. Título y línea decorativa --- */
 .formulario h1 {
     font-size: 40px;
+    line-height: 1.1;
 }
 
 .linea {
-    background-color: #514bea;
     width: 80px;
     height: 5px;
+    background-color: #514bea;
 }
 
+/* --- 4.2. Campos de texto y área de mensaje --- */
 .formulario input,
 .formulario textarea {
     width: 100%;
-    padding: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
     font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.2s ease;
 }
 
+.formulario input:focus,
+.formulario textarea:focus {
+    border-color: #514bea;
+}
 
+.formulario textarea {
+    /* Evita que el usuario agrande el cuadro y rompa la fila fija del grid */
+    resize: none;
+}
+
+/* --- 4.3. Botón de envío --- */
 .formulario button {
+    width: 200px;
+    max-width: 100%;
     background-color: #514bea;
-    color: white;
+    color: #ffffff;
     border: none;
     border-radius: 5px;
+    font-family: inherit;
     font-size: 16px;
     font-weight: bold;
-    width: 200px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-/* TABLET */
+.formulario button:hover {
+    background-color: #3f39c9;
+}
 
+/* ==========================================
+   5. MEDIA QUERY: TABLET (desde 768px)
+   ========================================== */
 @media (min-width: 768px) {
 
     .contenedor {
-        /* 2 filas y 1 columna */
         grid-template-columns: 1fr;
-        grid-template-rows: 400px auto;
+        grid-template-rows: 380px auto;
+    }
+
+    .imagen {
+        padding: 30px;
     }
 
     .formulario {
         width: 80%;
-        height: 50%;
+        max-width: 650px;
         margin: 30px auto;
-        padding: 0;
+        padding: 0 0 30px 0;
+        /* Sin height: 50% para que el formulario crezca con su contenido */
     }
 
 }
 
-/* ORDENADOR */
-
+/* ==========================================
+   6. MEDIA QUERY: ORDENADOR (desde 1000px)
+   ========================================== */
 @media (min-width: 1000px) {
 
     .contenedor {
-        /* 1 fila y 2 columnas */
+        /* 2 columnas y 1 fila: izquierda formulario, derecha imagen */
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr;
+        grid-template-rows: minmax(0, 1fr);
 
         min-height: 100vh;
-
-        background: linear-gradient(105deg, white 60%, #514bea 60%);
+        background: linear-gradient(105deg, #ffffff 60%, #514bea 60%);
     }
 
     .formulario {
-        /* columna 1, fila 1 */
         grid-column: 1;
         grid-row: 1;
 
         width: 75%;
+        max-width: 520px;
+        height: auto;
         margin: auto;
+        padding: 40px 0;
+        align-content: center;
     }
 
     .imagen {
-        /* columna 2, fila 1 */
         grid-column: 2;
         grid-row: 1;
 
+        padding: 40px;
         background: none;
     }
 
     .imagen img {
-        width: 100%;
+        /* Evita que el SVG obligue al contenedor a superar el alto de pantalla */
+        max-height: 85vh;
     }
 
 }

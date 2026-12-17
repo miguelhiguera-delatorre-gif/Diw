@@ -1,0 +1,253 @@
+:root {
+    --morado: #642B73;
+    --amarillo: #FFCE00;
+    --blanco: #FFFFFF;
+    --azul: #0097F5;
+}
+
+@font-face {
+    font-family: 'Staatliches';
+    src: url('../fonts/Staatliches-Regular.ttf');
+}
+
+/* GENERALES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Staatliches', sans-serif;
+    background-color: var(--azul);
+    color: var(--blanco);
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;
+    max-width: 100%;
+    display: block; /* permite centrar con margin auto */
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header__img {
+    max-width: 200px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.header__nav {
+    width: 100%;
+    background-color: var(--morado);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 20px;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.nav__link:hover,
+.nav__link--activo {
+    color: var(--amarillo);
+}
+
+.nav__icono {
+    font-size: 18px; /* los iconos de Font Awesome cambian de tamaño como texto */
+}
+
+/* MAIN */
+.main {
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.main__titulo {
+    color: var(--amarillo);
+    font-size: 34px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+/* SECCIÓN NOSOTROS */
+.nosotros {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+}
+
+.nosotros__imagen {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nosotros__contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+}
+
+.nosotros__texto {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* SECCIÓN POR QUÉ COMPRAR (GRID 2x2) */
+.comprar {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.comprar__titulo {
+    color: var(--amarillo);
+    font-size: 26px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.bloques {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas iguales (mitad y mitad) */
+    grid-template-rows: 1fr 1fr;  /* 2 filas ajustadas a su contenido */
+    row-gap: 35px;
+    column-gap: 20px;
+}
+
+.bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 10px;
+}
+
+/* Coordenadas exactas de cada bloque (fila, columna) */
+.bloque:nth-child(1) {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.bloque:nth-child(2) {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.bloque:nth-child(3) {
+    grid-row: 2;
+    grid-column: 1;
+}
+
+.bloque:nth-child(4) {
+    grid-row: 2;
+    grid-column: 2;
+}
+
+.bloque__icono {
+    font-size: 75px;
+    color: var(--blanco);
+}
+
+.bloque__titulo {
+    color: var(--amarillo);
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.bloque__texto {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* FOOTER */
+.footer {
+    background-color: var(--morado);
+    padding: 20px 10px;
+}
+
+.footer__texto {
+    color: var(--blanco);
+    font-size: 14px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* DESKTOP (se aplica cuando la pantalla mide 768px o más) */
+@media (min-width: 768px) {
+
+    .main {
+        max-width: 1100px;
+    }
+
+    /* SECCIÓN NOSOTROS (1 fila, 2 columnas) */
+    .nosotros {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        column-gap: 30px;
+        align-items: center; /* centra verticalmente el texto respecto a la foto */
+    }
+
+    /* Coordenadas para cambiar el orden: texto a la izquierda y foto a la derecha */
+    .nosotros__contenido {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .nosotros__imagen {
+        grid-row: 1;
+        grid-column: 2;
+        max-width: 100%; /* quita el límite de 400px del móvil para que llene la columna */
+    }
+
+    /* SECCIÓN POR QUÉ COMPRAR (1 fila, 4 columnas) */
+    .bloques {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    /* Coordenadas exactas: todos en la fila 1 */
+    .bloque:nth-child(1) {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .bloque:nth-child(2) {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .bloque:nth-child(3) {
+        grid-row: 1;
+        grid-column: 3;
+    }
+
+    .bloque:nth-child(4) {
+        grid-row: 1;
+        grid-column: 4;
+    }
+
+}
