@@ -1,0 +1,616 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------- */
+/* Variables */
+:root {
+    --pizarraOscuro: #0f172a;
+    --pizarraMedio: #1e293b;
+    --ambarCorporativo: #d97706;
+    --verdeEsmeralda: #15803d;
+    --grisHielo: #f8fafc;
+    --blanco: #ffffff;
+    --grisPizarraSuave: #64748b;
+    --grisBordeSutil: #e2e8f0;
+}
+
+/* --------------------------------------------- */
+/* Tipografia  */
+@font-face {
+    font-family: 'Titular';
+    src: url('../fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'PlusJakarta';
+    src: url('../fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+}
+
+/* --------------------------------------------- */
+/* Clases reutilizables */
+.container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --------------------------------------------- */
+/* Tamaño texto MOBILE*/
+body {
+    font-size: 1.6rem;
+    line-height: 2;
+}
+
+h1 {
+    font-size: 3.8rem;
+}
+
+h2 {
+    font-size: 3.2rem;
+}
+
+h3 {
+    font-size: 2.4rem;
+}
+
+
+
+/* HEADER */
+
+/* clase que envuelve todo los elementos del header */
+.header {
+    width: 100%;
+    background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.88)),
+        url("../img/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 2rem;
+    min-height: 55vh;
+}
+
+
+/* enlaces y logo alineados */
+.header__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+
+    font-family: 'PlusJakarta';
+    font-weight: bold;
+}
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+/* seguimos con el hero , texto que tendra el header */
+
+.header__hero {
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.hero__text {
+    color: yellow;
+    font-family: 'Titular';
+    font-weight: bold;
+}
+
+.hero__title {
+    color: var(--blanco);
+    font-family: 'PlusJakarta';
+
+}
+
+
+/* SOBRE NOSOTROS */
+.about{
+    background-color: var(--grisBordeSutil);
+    padding: 10px;
+}
+.about__tittle {
+    color: var(--pizarraOscuro);
+    font-family: 'Titular';
+    text-align: center;
+    padding: 35px;
+}
+
+.about__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.card{
+    border: 1px solid var(--grisPizarraSuave);
+    border-radius: 10px;
+    padding: 30px;
+    background-color: var(--blanco);
+}
+
+.card1{
+    grid-row: 1;
+}
+.card2{
+    grid-row: 2;
+}
+.card3{
+    grid-row: 3;
+}
+.card4{
+    grid-row: 4;
+}
+.card5{
+    grid-row: 5;
+    background-image: url(../img/garantia.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: space-around;
+
+}
+
+/* elemento de cada card, texto , titulo y demas */
+.in-line{
+    display: flex;
+    justify-content: space-between;
+}
+.card__num{
+    color: var(--grisPizarraSuave);
+    font-family: 'PlusJakarta';
+    font-weight: bold;
+}
+.card__title{
+    font-family: 'Titular';
+}
+
+.card__text{
+    font-family: 'PlusJakarta';
+}   
+
+.card__pill{
+    border: 1px solid var(--grisPizarraSuave);
+    background-color: var(--grisBordeSutil);
+    padding: 5px;
+    border-radius: 25px;
+    width: fit-content;
+    font-size: 20px;
+    font-family: 'PlusJakarta';
+}
+
+/* vamos con la ultima tarjeta que es diferente  */
+.card5__elements{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    
+}
+
+.card5__price{
+    border: 1x solid var(--grisBordeSutils);
+    color: var(--blanco);
+    background-color: var(--verdeEsmeralda);
+    font-family: 'PlusJakarta';
+    padding: 5px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.card5__garantee{
+    border: 1x solid var(--grisBordeSutils);
+    color: var(--blanco);
+    background-color: var(--grisPizarraSuave);
+    font-family: 'PlusJakarta';
+    padding: 5px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* SIGUIENTE SECCION - CASAS */
+.houses__tittle{
+    text-align: center;
+    font-family: 'Titular';
+    padding: 35px;
+}
+
+
+.houses__cards{
+    display: grid;
+    /* Creo una columna */
+    grid-template-columns: 1fr;
+    /* Creo 3 filas */
+    grid-template-rows: repeat(3, 1.2fr);
+    /* Separo los elementos 20px */
+    gap: 30px;
+
+   
+}
+
+.cards__card {
+    border: 1px solid var(--pizarraMedio);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    
+}
+
+.card__elements{
+    padding: 10px;
+}
+.elements__img img{
+    width: 100%;
+}
+.elements__title{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+}
+.elements__text{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+}
+.elements__price{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+    font-weight: bold;
+    color: var(--verdeEsmeralda);
+}
+
+.elements__btn{
+    border: none ;
+    padding: 30px;
+    background-color: var(--ambarCorporativo);
+    border-radius: 10px;
+    font-family: 'PlusJakarta';
+    width: auto;
+    font-size: 1rem;
+}
+
+
+
+/* SECTION IMAGEN */
+.imagen{
+width: 100%;
+    background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.88)),
+        url("../img/encuentra.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 2rem;
+    margin-top: 10px;
+
+}
+
+.imagen__content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 50px;
+}
+
+.content__title{
+    font-family: 'Titular';
+    color: var(--blanco);
+}
+
+.content__text{
+    font-family: 'PlusJakarta';
+    color: var(--grisBordeSutil);
+}
+
+.content__btn{
+    padding: 15px;
+    background-color: var(--ambarCorporativo);
+    color: var(--blanco);
+    font-size: 20px;
+    border: none;
+    font-family: 'PlusJakarta';
+    border-radius: 25px;
+}
+
+
+/* SIGUIENTE SECCION - ESPECULACION */
+.especulacion__tittle{
+    text-align: center;
+    font-family: 'Titular';
+    padding: 35px;
+}
+
+.especulacion{
+    padding: 10px;
+}
+.especulacion__img{
+    padding: 10px;
+}
+.especulacion__img img{
+    width: 100%;
+    border-radius: 10px;
+
+}
+
+.especulacion__cards{
+    display: grid;
+    /* Creo una columna */
+    grid-template-columns: 1fr;
+    /* Creo 3 filas */
+    grid-template-rows: repeat(2, 1.2fr);
+    /* Separo los elementos 20px */
+    gap: 30px;
+    
+}
+
+.cards__card {
+    border: 1px solid var(--pizarraMedio);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    
+}
+
+.card__elements{
+    padding: 10px;
+}
+.elements__img img{
+    width: 100%;
+}
+.elements__title{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+}
+.elements__text{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+}
+.elements__price{
+    padding: 10px;
+    font-family: 'PlusJakarta';
+    font-weight: bold;
+    color: var(--verdeEsmeralda);
+}
+
+.elements__btn{
+    border: none ;
+    padding: 30px;
+    background-color: var(--ambarCorporativo);
+    border-radius: 10px;
+    font-family: 'PlusJakarta';
+    width: auto;
+    font-size: 1rem;
+}
+
+     .cardVerde{
+        display: flex;
+        flex-direction: column;
+     }
+     .cardVerde__content{
+        padding: 10px;
+        background-color: var(--verdeEsmeralda);
+        border-radius: 10px;
+        color: white;
+        
+        font-family: 'PlusJakarta';
+    }
+    .content__comas{
+        border: 1px solid var(--blanco);
+        width: fit-content;
+    }
+    .content__txt{
+        font-weight: bold;
+    }
+
+    .verde__title{
+        color: var(--pizarraOscuro);
+        font-family: 'Titular';
+    }
+
+
+
+    .footer{
+        background-color: var(--pizarraOscuro);
+        color: var(--blanco);
+        font-family: 'PlusJakarta';
+        margin-top: 20px;
+        text-align: center;
+    }
+
+
+    @media (min-width: 768px) {
+
+    /* HEADER */
+    .header__nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+
+    font-family: 'PlusJakarta';
+    font-weight: bold;
+    }
+
+    .nav__list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    }
+
+
+        /* SOBRE NOSOTROS */
+.about{
+    background-color: var(--grisBordeSutil);
+    padding: 10px;
+}
+.about__tittle {
+    color: var(--pizarraOscuro);
+    font-family: 'Titular';
+    text-align: center;
+    padding: 35px;
+}
+
+.about__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.card{
+    border: 1px solid var(--grisPizarraSuave);
+    border-radius: 10px;
+    padding: 30px;
+    background-color: var(--blanco);
+}
+
+.card1{
+    grid-row: 1;
+    grid-column: 1;
+}
+.card2{
+    grid-row: 1;
+    grid-column: 2;
+
+}
+
+.card3{
+    grid-row: 2;
+    grid-column: 1 / span 2;
+}
+
+.card4{
+    grid-row: 3;
+    grid-column: 1;
+}
+.card5{
+    grid-row: 3;
+    grid-column: 2;
+}
+
+
+/* CASAS */
+.houses__cards{
+    display: grid;
+    /* Creo una columna */
+    grid-template-columns: 1fr 1fr;
+    /* Creo 3 filas */
+    grid-template-rows: repeat(2, 1.2fr);
+    /* Separo los elementos 20px */
+    gap: 30px;
+
+   
+}
+
+.cards__card {
+    border: 1px solid var(--pizarraMedio);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    
+}
+
+}
+
+
+@media (min-width: 1024px) {
+
+
+/* SOBRE NOSOTROS */
+
+.about__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr ;
+    gap: 15px;
+}
+
+.card{
+    border: 1px solid var(--grisPizarraSuave);
+    border-radius: 10px;
+    padding: 30px;
+    background-color: var(--blanco);
+}
+
+.card1{
+    grid-row: 1/span 2;
+    grid-column: 1 / span 4;
+}
+.card2{
+    grid-row: 1 / span 2;
+    grid-column: 5 / span 2;
+
+}
+
+.card3{
+    grid-row: 1 / span 4;
+    grid-column: 7 / span 2;
+}
+
+.card4{
+    grid-row: 3 / span 2;
+    grid-column: 1/span 2;
+}
+.card5{
+    grid-row: 3 / span 2;
+    grid-column: 3 / span 4;
+}
+
+/* CASAS */
+.houses__cards{
+    display: grid;
+    /* Creo una columna */
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Creo 3 filas */
+    grid-template-rows: repeat(1, 1.2fr);
+    /* Separo los elementos 20px */
+    gap: 30px;
+
+   
+}
+
+.cards__card {
+    border: 1px solid var(--pizarraMedio);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    
+}
+
+.elements__img img{
+    width: 100%;
+}
+
+}

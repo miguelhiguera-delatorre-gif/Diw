@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* --------------------------------------------- */
+/* Variables */
+:root {
+    --azul: #037bc0;
+    --verdeBotones: #8cbc00;
+    --verdeHover: #769c02;
+}
+/* --------------------------------------------- */
+/* Tipografia utilizada */
+/* si la url, tiene ttf el format es truetype */
+/* si la url, tiene otf el format es opentype */
+/* si la url, tiene woff el format es woff */
+/* si la url, tiene woff2 el format es woff2 */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/PlayfairDisplay-Regular.ttf') format('truetype'); /* Revisa el nombre exacto de tu archivo */
+}
+@font-face {
+  font-family: 'Raleway';
+  src: url('fonts/Raleway-Regular.ttf') format('truetype'); /* Revisa el nombre exacto de tu archivo */
+}
+body {
+    /* Se usa sans serif cuando la letra es recta y limpia */
+    font-family: 'Raleway', sans-serif;
+}
+h1, h2, h3 {
+    /* Se usa serif cuando la letra tiene pequeños adornos
+    rabitos etc.. */
+    font-family: 'Playfair Display', serif;
+}
+/* --------------------------------------------- */
+/* Clases reutilizables */
+.container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+.img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* --------------------------------------------- */
+/* Tamaño texto MOBILE*/
+body {
+    font-size: 1.6rem;
+    line-height: 2;
+}
+h1 {
+    font-size: 3.8rem;
+}
+h2 {
+    font-size: 3.2rem;
+}
+h3 {
+    font-size: 2.4rem;
+}
+/* --------------------------------------------- */
+/* Propiedad	¿Dónde se aplica?	¿Para qué sirve?
+display: grid	Padre	Activa Grid.
+grid-template-columns	Padre	Define columnas.
+grid-template-rows	Padre	Define filas.
+grid-template-areas	Padre	Diseña la cuadrícula por nombres.
+grid-area	Hijo	Asigna un área.
+grid-column	Hijo	Ocupa columnas.
+grid-row	Hijo	Ocupa filas.
+gap	Padre	Separa elementos.
+grid-auto-rows	Padre	Define filas automáticas.
+place-items	Padre	Alinea elementos dentro de las celdas.
+place-content	Padre	Alinea la cuadrícula completa.
+minmax()	Padre	Establece mínimo y máximo.
+repeat()	Padre	Repite columnas o filas.
+ */
+
+ .contenedor {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar contenido"
+        "footer footer";
+
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+}
+
+header {
+    grid-area: header;
+}
+
+aside {
+    grid-area: sidebar;
+}
+
+main {
+    grid-area: contenido;
+}
+
+footer {
+    grid-area: footer;
+}
+
+/* Grid Column y Grid Row
+Permiten indicar cuánto espacio ocupa un elemento dentro de la cuadrícula.
+
+grid-column */
+
+/* Controla las columnas que ocupa un elemento. */
+.card1 {
+    grid-column: 1 / 3;
+}
+
+
+/* Empieza en la línea 1 y termina en la línea 3. Por tanto, ocupa dos columnas. */
+
+.card1 {
+    grid-row: 1 / 3;
+}
+
+/* 
+Indica cuántas columnas o filas debe ocupar. */
+.card1 {
+    grid-column: span 2;
+    grid-row: span 2;
+}
